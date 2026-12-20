@@ -1,0 +1,86 @@
+name: Sync standards
+
+on:
+  schedule:
+    - cron: '17 * * * *' # every hour
+    - cron: '47 0 * * *' # 8:47 AM Philippine time, also reports Docs that can't be read
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-standards
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Work out the dashboard address
+        run: echo "DASHBOARD=https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
+
+      - name: Copy the Google Docs
+        id: sync
+        # A Doc that fails keeps its old copy. It is shown on the dashboard and reported daily.
+        continue-on-error: true
+        run: python3 scripts/sync_standards.py --summary "$RUNNER_TEMP/body.md" --status "$RUNNER_TEMP/status.json"
+
+      - name: Open or update the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/open_sync_pr.sh "$RUNNER_TEMP/body.md"
+
+      - name: Return to dev
+        if: ${{ !cancelled() }}
+        run: git checkout --quiet --force dev
+
+      - name: Tell Discord about the change
+        if: steps.pr.outputs.action
+        # A Discord outage should not stop the dashboard.
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          PR_ACTION: ${{ steps.pr.outputs.action }}
+        run: python3 scripts/notify_discord.py "$RUNNER_TEMP/status.json" --pr "$PR_URL" --action "$PR_ACTION" --dashboard "$DASHBOARD"
+
+      - name: Build the dashboard
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build_dashboard.py "$RUNNER_TEMP/status.json" site
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: ${{ !cancelled() }}
+        with:
+          path: site
+
+      - name: Report Docs that can't be read
+        if: ${{ !cancelled() && steps.sync.outcome == 'failure' && github.event.schedule != '17 * * * *' }}
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 scripts/notify_discord.py "$RUNNER_TEMP/status.json" --problems --dashboard "$DASHBOARD"
+
+  deploy:
+    needs: sync
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy
