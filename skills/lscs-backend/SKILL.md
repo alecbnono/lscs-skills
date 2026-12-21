@@ -35,7 +35,7 @@ metadata:
 
 **Other services and configuration**
 - Every outbound call has a timeout, for example `signal: AbortSignal.timeout(5000)`. Retry only what is safe to repeat (§7).
-- Decide what happens to our data when the other service fails. Do not hold a database transaction open during the call.
+- Decide what happens to our data when the other service fails. If the main action is already saved, report success and log the failed extra step. For example, a failed confirmation email must not turn a saved registration into an error, because the student will try again. Do not hold a database transaction open during the call.
 - Check required configuration when the app starts, and stop if any is missing. Finding out on the first request is too late. If there is no start file yet, export a check for it to call and tell the user. Do not fall back to a default database, key or URL.
 - Add new variables to `.env.example` (name only) and to the docs.
 
