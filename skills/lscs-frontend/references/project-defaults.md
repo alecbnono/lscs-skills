@@ -1,6 +1,6 @@
 # Defaults for new LSCS frontend projects
 
-These are starting points for new work. An existing project keeps its own structure. The Tech Lead can choose differently.
+These are starting points for new work. An existing project keeps its own structure. The Tech Lead can choose differently. The code below uses a made-up events feature; it is not part of your project.
 
 ## Libraries
 
@@ -142,4 +142,4 @@ export function EventList() {
 
 For public pages that search engines should read, load the query on the server and pass it on with `HydrationBoundary`. Follow the "Advanced Server Rendering" guide in the TanStack Query docs for the installed version. On the server, `fetch` needs a full URL, and each request needs its own `QueryClient` so one user's data never reaches another.
 
-A page whose content comes from the server and never refreshes in the browser can use an `async` Server Component without TanStack Query.
+The one exception is a page that only displays content, such as an About page: no search, filters, actions or refreshing. It can use an `async` Server Component without TanStack Query. A missing library is not a reason to use this exception.

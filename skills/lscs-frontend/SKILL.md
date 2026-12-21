@@ -18,7 +18,7 @@ metadata:
 ## While coding
 
 - **Every view that loads data handles four states:** loading, error, empty and success. The error state says what happened and offers a way forward, such as Try again.
-- **Use TanStack Query for API data in the interface:** `useQuery` to load, `useMutation` to change. Don't fetch in `useEffect` or copy the result into `useState` or Zustand. If it isn't installed, ask before adding it.
+- **Use TanStack Query for API data in the interface:** `useQuery` to load, `useMutation` to change. Don't fetch in `useEffect` or copy the result into `useState` or Zustand. If it isn't installed, ask to add it before you write the page. Don't design around it because it is missing.
 - **Throw when a request fails.** TanStack Query shows an error only if the query function throws, and `fetch` does not throw on a 404 or 500. Check `response.ok`.
 - **In Next.js, keep components on the server by default.** Add `"use client"` only to the smallest part that needs interaction, state or browser APIs.
 - **For everything else, use the smallest state that works:** local state first, the URL for filters and search, shared state only when it is really shared.

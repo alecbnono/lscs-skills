@@ -2,7 +2,7 @@
 name: lscs-review
 description: Review code against LSCS engineering standards, either your own branch before opening a PR or someone else's pull request. Use whenever the user asks to review, self-review, check or look over a diff, branch or PR in an LSCS repository, asks "is this ready to merge?" or "did I miss anything?", or is about to request review. Reports findings labeled BLOCKING, QUESTION, SUGGESTION or NIT.
 metadata:
-  standards: Code Contribution Guidelines V2.1.0; Backend Engineering Standard V2.1.0; CQA / DevSecOps Engineering Standard V2.1.0; Frontend Engineering Manual V1.0.0
+  standards: Code Contribution Guidelines V2.1.0; Backend Engineering Standard V2.1.0; CQA / DevSecOps Engineering Standard V2.1.0; Frontend Engineering Manual V1.0.0; Project Management & Technical Leadership Manual V1.0.0
 ---
 
 # LSCS code review
@@ -132,6 +132,8 @@ Tell the user a specialist should look if the change touches any of these (§10,
 - infrastructure or production access
 - personal or privacy-sensitive data
 - major architecture
+
+Suggest the VP Frontend or VP Backend for application code, and Senior DevSecOps for infrastructure, deployment and security. A reviewer should not approve work they don't understand well enough to judge.
 
 ## Step 6: Report
 

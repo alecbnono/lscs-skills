@@ -10,15 +10,16 @@ metadata:
 ## Before coding
 
 1. Read `AGENTS.md`, the dependency file (`package.json`, `go.mod`, `pom.xml`, `requirements.txt`) and one existing feature from route to test. Copy its structure, tools and naming. Do not add a framework or library the project doesn't need. Examples below are in JavaScript and SQL; use the equivalent in this project. For new names, follow this project first, then the official docs of its language or framework, for example `snake_case` functions in Python and `MixedCaps` in Go.
-2. State in one or two lines: who may call this, what must never go wrong with the data, and what happens if it is called twice or at the same time. Ask the user if the answer isn't in the issue.
-3. Never read `.env` files. Use `.env.example` for variable names.
+2. **New backend:** use strict TypeScript. Anything else needs an approved project constraint; stop and ask the Tech Lead. Defaults are Fastify (Express 5 is also supported), PostgreSQL and Vitest (§2, §4). Existing systems keep what they have.
+3. State in one or two lines: who may call this, what must never go wrong with the data, and what happens if it is called twice or at the same time. Ask the user if the answer isn't in the issue.
+4. Never read `.env` files. Use `.env.example` for variable names.
 
 ## While coding
 
 **Who is asking**
 - Take the user's identity only from a verified token or session, never from the request body, query or headers.
 - Check permission for the specific record: `WHERE id = $1 AND user_id = $2`. Being logged in is not enough (§6).
-- For Google sign-in, verify the ID token's signature, audience, issuer, expiry and `email_verified`. If it is DLSU-only, also check the `hd` claim.
+- For Google sign-in, use an established library to verify the ID token's signature, audience, issuer, expiry and `email_verified`. If it is DLSU-only, also check the `hd` claim.
 
 **Input and output**
 - Validate everything from outside before using it: body, params, cookies, webhooks and other services' responses (§4).
@@ -34,8 +35,8 @@ metadata:
 
 **Other services and configuration**
 - Every outbound call has a timeout, for example `signal: AbortSignal.timeout(5000)`. Retry only what is safe to repeat (§7).
-- Decide what happens to our data when the other service fails. Do not hold a database transaction open during the call.
-- Missing required configuration stops startup. Do not fall back to a default database, key or URL.
+- Decide what happens to our data when the other service fails. If the main action is already saved, report success and log the failed extra step. For example, a failed confirmation email must not turn a saved registration into an error, because the student will try again. Do not hold a database transaction open during the call.
+- Check required configuration when the app starts, and stop if any is missing. Finding out on the first request is too late. If there is no start file yet, export a check for it to call and tell the user. Do not fall back to a default database, key or URL.
 - Add new variables to `.env.example` (name only) and to the docs.
 
 ## Tests (§8)
@@ -54,5 +55,5 @@ metadata:
    - what changed and why
    - which rules above applied, and where each is handled
    - what was not tested
-   - whether a specialist should review it: sign-in, permissions, migrations, transactions or personal data
+   - whether a specialist should review it: sign-in, permissions, destructive migrations, transactions or personal data
 4. To commit or open a PR, load `lscs-contribute`.

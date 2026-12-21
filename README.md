@@ -7,6 +7,8 @@ Instructions that help AI coding agents (OpenCode, Claude Code and others) follo
 | Folder | What it holds |
 |---|---|
 | `skills/` | The skills. Each one covers a task, such as opening a PR or building a page |
+| `docs/approved-ai.md` | Which AI services members may use, and what never to send them (provisional) |
+| `docs/member-guide.md` | One page for members who are starting to use AI on LSCS projects |
 | `templates/` | `AGENTS.md` and `opencode.json` to copy into a project |
 | `standards/` | Text copies of the official manuals. **Don't edit these.** Change the Google Doc instead |
 | `scripts/`, `.github/` | The sync, the Discord alert and the dashboard |
