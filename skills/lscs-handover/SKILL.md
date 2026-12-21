@@ -52,6 +52,8 @@ Main parts, data flow, and other systems it needs.
 
 Deploy steps, rollback steps, and migrations:
 
+Required checks, and who reviews what:
+
 ## Configuration and access
 | Variable or account | Used for | Stored in | Owner | How to replace it |
 |---|---|---|---|---|
@@ -65,6 +67,8 @@ How to make someone an admin, add or fix content, and anything else officers do 
 ## When something breaks
 | Problem | How you notice | What to do |
 |---|---|---|
+
+Past incidents and who leads a new one:
 
 ## Known issues and unfinished work
 Include bugs and risks you notice while reading the code, marked as not yet confirmed.

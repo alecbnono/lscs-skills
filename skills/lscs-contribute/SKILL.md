@@ -1,8 +1,8 @@
 ---
 name: lscs-contribute
-description: LSCS workflow for getting a change from an issue to a pull request into dev. Use whenever the user wants to start a task or issue, write a GitHub issue, name or create a branch, commit, push, open or describe a PR, ship a hotfix, or promote dev to staging or staging to main in an LSCS repository, even if they only say "commit this" or "make a PR".
+description: LSCS workflow for getting a change from an issue to a pull request into dev. Use whenever the user wants to start a task or issue, write a User Story or GitHub issue, split a story into issues, name or create a branch, commit, push, open or describe a PR, ship a hotfix, or promote dev to staging or staging to main in an LSCS repository, even if they only say "commit this" or "make a PR".
 metadata:
-  standard: Code Contribution Guidelines V2.1.0
+  standard: Code Contribution Guidelines V2.1.0; Project Management & Technical Leadership Manual V1.0.0
 ---
 
 # LSCS contribution workflow
@@ -25,6 +25,8 @@ Start at the step the user is on. Skip steps that are already done.
 ## Step 1: Issue
 
 A change to behavior, data, security or deployment should start from an issue. A typo or docs-only cleanup can go straight to a PR (§5).
+
+To write a User Story or split one into issues, read `references/stories.md`.
 
 If there is no issue, draft one. Ask the user for anything you don't know; do not invent requirements.
 
@@ -55,7 +57,9 @@ Bug:
 ## Environment and proof
 ```
 
-Design issue titles start with `[DESIGN]`, for example `[DESIGN] Improve mobile navigation`.
+Start the title with the domain: `[DESIGN]`, `[FRONTEND]`, `[BACKEND]` or `[DEVOPS]`, for example `[BACKEND] Create authentication endpoint`.
+
+If you find missing work while coding, don't add it quietly. Tell the user to raise it with the PM and Tech Lead, who decide whether it joins this story, becomes a new issue or goes to the backlog.
 
 ## Step 2: Branch
 
@@ -75,7 +79,7 @@ Name it `<type>/<issue number>-<short-description>`. Leave the number out if the
 
 For work that fits none of these, follow the names already used in the repository.
 
-If `origin/dev` does not exist, stop and ask which branch the team integrates into.
+If `origin/dev` does not exist, look for the integration branch in `AGENTS.md`. If it isn't there, stop and ask.
 
 ## Step 3: Commit
 
@@ -155,9 +159,10 @@ Write the body file outside the repository, or delete it afterward, so it is not
 | Change | Reviewer |
 |---|---|
 | Frontend or backend | Project Tech Lead |
-| CI/CD, Docker, infrastructure | Senior DevSecOps |
-| Design or interaction | Product Design too, after technical review |
-| High-risk or specialist | Also the relevant Senior Engineer or VP |
+| CI/CD, Docker, infrastructure, environments, deployment, security | Senior DevSecOps |
+| High-risk, or the reviewer isn't confident | Also the relevant Senior Engineer or VP |
+
+Once it is approved and the required checks pass, the **PR author** squash-merges it. Leave the merge to them. Product Design and the PM then check the feature on staging.
 
 ## Hotfix: production is broken now (§15)
 

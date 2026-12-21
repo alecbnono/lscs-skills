@@ -33,7 +33,7 @@
     "name": "project-managers-tech-leads",
     "title": "Project Managers & Tech Leads Manual",
     "link": "https://animo.li/projectmanagers-techleads",
-    "skills": ["lscs-contribute", "lscs-design-handoff"],
+    "skills": ["lscs-contribute", "lscs-review", "lscs-release", "lscs-design-handoff"],
     "skip": "the Doc is not shared as 'anyone with the link can view' yet"
   }
 ]

@@ -2,7 +2,7 @@
 name: lscs-design-handoff
 description: Write LSCS design issues, prepare a design for engineers to build, check a built feature against its design, and record user testing. Use when the user mentions a design issue, design handoff, "ready for dev", Figma specs for engineers, design QA, checking staging against the design, or user testing notes for an LSCS project.
 metadata:
-  standard: Product Design & UI/UX Manual, October 2026
+  standard: Product Design & UI/UX Manual, October 2026; Project Management & Technical Leadership Manual V1.0.0
 ---
 
 # LSCS design handoff
@@ -84,6 +84,8 @@ Use `[FRONTEND]` when the build differs from the design, and `[DESIGN]` when the
 
 ## 4. User testing record
 
+Test on staging, not production. It is recommended for a new product or major flow, optional for a normal feature, and usually unnecessary for a minor change.
+
 ```markdown
 - **Feature:**
 - **Users tested:** <number and type, no names>
@@ -92,6 +94,6 @@ Use `[FRONTEND]` when the build differs from the design, and `[DESIGN]` when the
 - **Action:** fix now | backlog | defer | out of scope
 ```
 
-The designer and PM review the findings together. The PM decides the priority.
+The designer and PM review the findings together. The PM decides the priority. Unresolved design concerns go to the VP Design & Interface.
 
 Show the user every issue before creating it.

@@ -11,7 +11,9 @@ Never put secrets or credentials in this file.
 <One or two sentences: what it does and who uses it.>
 
 - **Risk tier:** <1, 2 or 3, as confirmed by CQA / DevSecOps>
+- **Project Manager:** <GitHub username> (owns scope, priorities and acceptance criteria)
 - **Tech Lead:** <GitHub username> (reviews frontend and backend PRs)
+- **Senior DevSecOps:** <GitHub username> (reviews CI/CD, infrastructure, deployment and security PRs)
 - **Stack:** <for example, Next.js, Fastify, PostgreSQL>
 
 ## Commands
@@ -30,7 +32,7 @@ Never put secrets or credentials in this file.
 
 ## Which skill to use
 
-- Starting work, branching, committing or opening a PR: load `lscs-contribute`
+- Writing stories or issues, starting work, branching, committing or opening a PR: load `lscs-contribute`
 - Checking a change or reviewing a PR: load `lscs-review`
 - Writing backend code: load `lscs-backend`
 - Writing pages or components: load `lscs-frontend`
@@ -43,6 +45,7 @@ Never put secrets or credentials in this file.
 - The only permanent branches are `dev`, `staging` and `main`. Make a temporary branch from `dev` for each task and open a PR to `dev`. Never push directly to `dev`, `staging` or `main`.
 - Never read `.env` files, even if asked. Use `.env.example` for variable names.
 - Never print or share credentials, or student and member data.
+- Contributors may use only the AI services in the LSCS approved list: <link to docs/approved-ai.md>
 - Ask before pushing, opening a PR, adding a dependency, or running anything that deletes data.
 - Say what you ran and what happened. Never claim a check passed without running it.
 - Explain changes simply enough that the contributor can explain them to a reviewer.
